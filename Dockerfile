@@ -1,4 +1,8 @@
-FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:latest
+# Pinned to the 1.24 line, not `latest`. A floating base means the image inherits
+# whatever Red Hat is serving at build time: a base CVE arrives as a scanner
+# finding with no diff to review, and there is no way to point at what changed.
+# 1.24 still takes its own patch rebuilds, so only a change of line needs a human.
+FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.24
 
 USER 0
 
