@@ -2,11 +2,13 @@
 # floating `1.24` line tag. The line tag moves under us: the running image was
 # found on a stale 1.24 build still carrying RHEL 9.8 RPMs (libxml2
 # 2.9.13-14.el9_8.5, curl 7.76.1-40.el9_8.7, krb5-libs 1.21.1-10.el9_8, ...), so a
-# base CVE arrived as a scanner finding with no diff to review. This build carries
-# the RHEL 9.9 fixes (libxml2 2.9.13-18.el9_9.1, curl 7.76.1-44.el9_9.1,
-# krb5-libs 1.21.1-10.el9_9.2, util-linux 2.37.4-28.el9_9.1). Re-pin here when the
-# line moves again.
-FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.24-5.1795165349
+# base CVE arrived as a scanner finding with no diff to review.
+# 1.24-5.1795165349 carried the RHEL 9.9 package fixes (libxml2 2.9.13-18.el9_9.1,
+# curl 7.76.1-44.el9_9.1, krb5-libs 1.21.1-10.el9_9.2, util-linux 2.37.4-28.el9_9.1)
+# but still shipped ca-certificates 2025.2.80_v9.0.305-91.el9 (CVE-2026-114406).
+# 1.24-6 ships ca-certificates 2026.2.92_v9.0.319-90.3.el9_8, the fixed build.
+# Re-pin here when the line moves again.
+FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.24-6
 
 USER 0
 
